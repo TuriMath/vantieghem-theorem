@@ -1,0 +1,14 @@
+{
+  "slug": "Vantieghem",
+  "issue": "TuriMath/vantieghem-theorem#1",
+  "tier": 3,
+  "source": "Vantieghem, Indag. Math. 2 (1991); Wikipedia 'Vantieghem's theorem'",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["Polynomial.cyclotomic_eq_minpoly", "Polynomial.cyclotomic_eq_prod_X_sub_primitiveRoots", "Polynomial.eval_one_cyclotomic_prime", "Polynomial.cyclotomic_prime", "minpoly.isIntegrallyClosed_dvd", "Complex.isPrimitiveRoot_exp", "IsPrimitiveRoot.pow_inj", "IsPrimitiveRoot.eq_pow_of_pow_eq_one", "Nat.minFac_sq_le_self", "sub_one_dvd_pow_sub_one"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Prime direction: prod (zeta^k-1) = Phi_p(1) = p (p odd), so Phi_p divides prod(X^k-1)-p in Z[X] via the minimal polynomial; evaluate at 2. Composite direction is elementary: with q = minFac n and d = n/q, 2^d-1 divides the product and the modulus, so 2^d-1 | n, impossible since 2^d-1 > d*d >= n for d >= 5 and d <= 4 is checked by cases."
+}

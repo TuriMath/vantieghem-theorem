@@ -2,3 +2,4 @@
 import Theorems.Vantieghem.A
 import Theorems.Vantieghem.B
 import Theorems.Vantieghem.Equiv
+import Theorems.Vantieghem.Proof
