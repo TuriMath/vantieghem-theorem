@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+042496c0eb2cf4e3250f3be6c2d1ef4f683e4f216382ce31a39d25bea3f7176e  Theorems/Vantieghem/A.lean
+5ba809900fb388f5bed26dbc20009f2f92ec9be1ef22b1d5c0e475c41ecec0c5  Theorems/Vantieghem/B.lean
+227cefbbb79eba12536c1468f15b100e2a8145740b4c453f2c01b43d312e7b62  Theorems/Vantieghem/Equiv.lean
