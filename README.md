@@ -1,27 +1,22 @@
-# <Theorem name>
+# Vantieghem's theorem
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+For every natural number `n ≥ 3`, `n` is prime if and only if `∏_{k=1}^{n-1} (2^k − 1) ≡ n (mod 2^n − 1)`, as an ordinary congruence of integers. The two polynomial versions in the source are not part of this statement.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Vantieghem's theorem"; E. Vantieghem, "On a congruence only holding for primes", *Indag. Math. (N.S.)* 2 (1991) 253–255.
+**Status:** verified, Tier 3.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/Vantieghem/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+**Prime direction:** for a prime `p` and a primitive `p`-th root of unity `ζ`, `∏_{k=1}^{p-1} (1 − ζ^k) = Φ_p(1) = p`. So `∏ (X^k − 1) − p` vanishes at `ζ`, hence is divisible by the cyclotomic polynomial `Φ_p` in `ℤ[X]` (via the minimal polynomial), and evaluating at `2` gives divisibility by `Φ_p(2) = 2^p − 1`. **Composite direction:** with `q = minFac n` and `d = n / q`, `2^d − 1` divides both the product and `2^n − 1`, so the congruence would force `2^d − 1 ∣ n`. This is impossible, since `2^d − 1 > d² ≥ n` for `d ≥ 5`, and `d ≤ 4` is checked by cases.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
+Main Mathlib lemmas: `Polynomial.cyclotomic_eq_minpoly`, `Polynomial.cyclotomic_eq_prod_X_sub_primitiveRoots`, `Polynomial.eval_one_cyclotomic_prime`, `minpoly.isIntegrallyClosed_dvd`, `Complex.isPrimitiveRoot_exp`, `IsPrimitiveRoot.pow_inj`, `IsPrimitiveRoot.eq_pow_of_pow_eq_one`, `Nat.minFac_sq_le_self`, `sub_one_dvd_pow_sub_one`.
 
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +24,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
